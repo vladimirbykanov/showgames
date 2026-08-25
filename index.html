@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Владимир Быканов — Организатор ШОУ-ИГР в Санкт-Петербурге</title>
+    <style>
+        /* ----- ОБНУЛЕНИЕ И БАЗА (Темная тема, зеленый акцент) ----- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #0d0f14;
+            color: #e8e8e8;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ----- ШАПКА ----- */
+        header {
+            background: #14181e;
+            border-bottom: 1px solid #1f2a22;
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .logo span { color: #2ecc71; }
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #b0b9c5;
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #2ecc71; }
+
+        /* ----- БЛОКИ (секции) ----- */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #1f262e;
+        }
+        .section-title {
+            font-size: 38px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        .section-title span { color: #2ecc71; }
+        .section-sub {
+            text-align: center;
+            font-size: 18px;
+            color: #a0aab6;
+            margin-bottom: 50px;
+        }
+
+        /* ----- ГЛАВНЫЙ ЭКРАН (HERO) ----- */
+        .hero {
+            padding: 60px 0 80px;
+            background: linear-gradient(135deg, #0d0f14 0%, #1a2620 100%);
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .hero-text { flex: 1; }
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 span { color: #2ecc71; }
+        .hero-text p {
+            font-size: 20px;
+            color: #b0b9c5;
+            margin-bottom: 30px;
+        }
+        .hero-image {
+            flex: 0 0 auto;
+            width: auto;
+            height: auto;
+            border-radius: 30px;
+            border: 1px solid #2a3a30;
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.1);
+            margin: 0 auto;
+            display: block;
+            max-width: 100%;
+        }
+        .hero-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 600px;
+            border-radius: 30px;
+            image-rendering: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2ecc71;
+            color: #fff;
+            padding: 16px 50px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            text-decoration: none;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.25);
+        }
+        .btn:hover {
+            background: #27ae60;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(46, 204, 113, 0.4);
+        }
+
+        /* ==========================================================
+           БЛОК С ИГРАМИ (карточки)
+           ========================================================== */
+        .games-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .game-card {
+            background: #14181e;
+            border-radius: 28px;
+            padding: 30px 25px 35px;
+            border: 1px solid #2a3a30;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .game-card:hover {
+            transform: translateY(-12px);
+            border-color: #2ecc71;
+            box-shadow: 0 20px 40px rgba(46, 204, 113, 0.1);
+        }
+        .game-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #1f262e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            border: 2px solid #2ecc71;
+            padding: 10px;
+            text-align: center;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            flex-shrink: 0;
+        }
+        .game-card:nth-child(1) .game-logo { background-image: url('https://i.ibb.co/4RQPtzzD/gk2.jpg'); }
+        .game-card:nth-child(2) .game-logo { background-image: url('https://i.ibb.co/BH5r6y6n/ls2.jpg'); }
+        .game-card:nth-child(3) .game-logo { background-image: url('https://i.ibb.co/TxbqQd4g/m2.jpg'); }
+
+        .game-card h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        .game-card .game-type {
+            display: inline-block;
+            background: #2ecc71;
+            color: #0d0f14;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .game-card p {
+            color: #b0b9c5;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .game-card .highlight {
+            font-weight: 700;
+            color: #2ecc71;
+        }
+
+        /* ==========================================================
+           БЛОК "ПОЧЕМУ Я" (ФОТО + ТЕКСТ)
+           ========================================================== */
+        .about-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .about-photo {
+            flex: 0 0 auto;
+            width: auto;
+            height: auto;
+            border-radius: 30px;
+            border: 3px solid #2ecc71;
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.15);
+            margin: 0 auto;
+            display: block;
+        }
+        .about-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 400px;
+            border-radius: 27px;
+            image-rendering: auto;
+        }
+        .about-text {
+            flex: 2;
+            min-width: 280px;
+        }
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+        .about-text h2 span { color: #2ecc71; }
+        .about-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: #14181e;
+            border-radius: 16px;
+            border-left: 4px solid #2ecc71;
+            transition: 0.3s;
+        }
+        .about-item:hover {
+            background: #1a2620;
+            transform: translateX(6px);
+        }
+        .about-item .num {
+            font-size: 22px;
+            font-weight: 800;
+            color: #2ecc71;
+            min-width: 32px;
+        }
+        .about-item p {
+            color: #c8d0da;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        /* ==========================================================
+           БЛОК "СТОИМОСТЬ ПРОВЕДЕНИЯ ШОУ-ИГР" - ЦЕНТРИРОВАНО
+           ========================================================== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: #14181e;
+            border-radius: 24px;
+            padding: 35px 25px;
+            border: 1px solid #2a3a30;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #2ecc71;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+        .card .game-name {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        .card .game-name span { color: #2ecc71; }
+        .card .game-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #2ecc71;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .card ul {
+            list-style: none;
+            margin: 20px 0 0;
+            text-align: left;
+        }
+        .card ul li {
+            margin-bottom: 12px;
+            color: #b0b9c5;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .card ul li::before {
+            content: "✦";
+            color: #2ecc71;
+            font-weight: 700;
+        }
+        .card .btn {
+            width: 100%;
+            text-align: center;
+            padding: 14px 20px;
+            font-size: 16px;
+            margin-top: 25px;
+        }
+
+        /* ----- ФОРМА (адаптирована под темный фон) ----- */
+        .form-box {
+            max-width: 560px;
+            margin: 0 auto;
+            background: #14181e;
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid #2a3a30;
+        }
+        .form-box input, .form-box textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: #0d0f14;
+            border: 1px solid #2a3a30;
+            border-radius: 16px;
+            font-size: 16px;
+            margin-bottom: 18px;
+            transition: 0.3s;
+            font-family: inherit;
+            color: #e8e8e8;
+        }
+        .form-box input:focus, .form-box textarea:focus {
+            border-color: #2ecc71;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.15);
+        }
+        .form-box input::placeholder, .form-box textarea::placeholder {
+            color: #6a7685;
+        }
+        .form-box .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ----- ФУТЕР ----- */
+        footer {
+            background: #0d0f14;
+            border-top: 1px solid #1f262e;
+            color: #6a7685;
+            padding: 40px 0;
+            text-align: center;
+        }
+        footer a {
+            color: #2ecc71;
+            text-decoration: none;
+            margin: 0 12px;
+        }
+        footer a:hover { color: #ffffff; }
+
+        /* ----- АДАПТИВ ----- */
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 32px; }
+            .section-title { font-size: 28px; }
+            .header-flex { flex-direction: column; gap: 10px; }
+            nav a { margin: 0 10px; }
+            .hero-grid { flex-direction: column; }
+            .about-grid { flex-direction: column; text-align: center; }
+            .about-photo img { max-width: 280px; }
+            .hero-image img { max-width: 100%; }
+            .form-box { padding: 20px; }
+            .about-item { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ====== ШАПКА ====== -->
+<header>
+    <div class="container header-flex">
+        <div class="logo">Владимир <span>Быканов</span></div>
+        <nav>
+            <a href="#games">Игры</a>
+            <a href="#about">Обо мне</a>
+            <a href="#services">Цены</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ====== ГЛАВНЫЙ ЭКРАН ====== -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h1>Организатор<br><span>ШОУ-ИГР</span><br>для вашей компании<br>в <span>Санкт-Петербурге</span></h1>
+            <p><strong>ГРОМКАЯ КОМПАНИЯ, ЛОКСТОК, МЕЛОМАН</strong> — выберите игру, которая зажжёт вашу вечеринку!</p>
+            <a href="#contacts" class="btn">Заказать игру</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://i.ibb.co/hNzG6jJ/1787572179746.png" alt="ШОУ-ИГРЫ">
+        </div>
+    </div>
+</section>
+
+<!-- ====== БЛОК С ИГРАМИ (презентация) ====== -->
+<section id="games">
+    <div class="container">
+        <h2 class="section-title">Про <span>шоу-игры</span></h2>
+        <p class="section-sub">Выберите формат для вашего праздника или корпоратива</p>
+        <div class="games-slider">
+            <!-- 1. ГРОМКАЯ КОМПАНИЯ -->
+            <div class="game-card">
+                <div class="game-logo"></div>
+                <h3>ГРОМКАЯ КОМПАНИЯ</h3>
+                <span class="game-type">Интеллект + юмор</span>
+                <p>
+                    Игроки в наушниках с громкой музыкой ищут ответы на вопросы. 
+                    <span class="highlight">Ответы должны совпадать</span> у всей команды и быть правильными. 
+                    В этом случае высока вероятность выиграть в суперигре.
+                </p>
+            </div>
+            <!-- 2. ЛОКСТОК -->
+            <div class="game-card">
+                <div class="game-logo"></div>
+                <h3>ЛОКСТОК</h3>
+                <span class="game-type">Интеллект + азарт</span>
+                <p>
+                    Ведущий задаёт вопрос с числовым ответом. 
+                    <span class="highlight">Ваша задача — записать максимально точное число</span>, 
+                    сделать ставку и убедить соперников, что ваши знания идеально точны.
+                </p>
+            </div>
+            <!-- 3. МЕЛОМАН -->
+            <div class="game-card">
+                <div class="game-logo"></div>
+                <h3>МЕЛОМАН</h3>
+                <span class="game-type">Караоке-дуэль</span>
+                <p>
+                    Шоу-игра, в которой <span class="highlight">не важно, как ты поёшь, важно, что ты поёшь</span>. 
+                    Караоке-дуэль с пропусками в тексте или изменённым текстом. 
+                    Победит истинный меломан!
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== БЛОК "ПОЧЕМУ Я" (ФОТО + ТЕКСТ) ====== -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-photo">
+                <img src="https://i.ibb.co/9Dygz4z/12345.jpg" alt="Владимир Быканов">
+            </div>
+            <div class="about-text">
+                <h2>Почему <span>выбирают меня</span></h2>
+                <div class="about-item">
+                    <span class="num">01</span>
+                    <p><strong>Индивидуальный подход</strong> к каждой компании. Привожу свою аппаратуру и создаю уникальную атмосферу.</p>
+                </div>
+                <div class="about-item">
+                    <span class="num">02</span>
+                    <p><strong>Гарантирую весёлый вечер</strong>. Ваше настроение — моя ответственность.</p>
+                </div>
+                <div class="about-item">
+                    <span class="num">03</span>
+                    <p><strong>Увлечён своим делом</strong>, поэтому каждая игра для вас пройдёт так, как для своих близких друзей.</p>
+                </div>
+                <div class="about-item">
+                    <span class="num">04</span>
+                    <p><strong>Только положительные эмоции</strong> и отзывы от уже сыгравших компаний. Проверено!</p>
+                </div>
+                <div class="about-item">
+                    <span class="num">05</span>
+                    <p><strong>Актуальные и свежие шоу-игры</strong>. Все предложенные форматы достаточно современны и популярны. Вы сможете почувствовать себя в роли гостя любимого интернет-шоу!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== БЛОК "СТОИМОСТЬ ПРОВЕДЕНИЯ ШОУ-ИГР" ====== -->
+<section id="services">
+    <div class="container">
+        <h2 class="section-title">Стоимость <span>проведения шоу-игр</span></h2>
+        <p class="section-sub">Выберите игру, которая подходит именно вашей компании</p>
+        <div class="cards-grid">
+            <!-- 1. ГРОМКАЯ КОМПАНИЯ -->
+            <div class="card">
+                <div class="game-name">ГРОМКАЯ <span>КОМПАНИЯ</span></div>
+                <div class="game-price">от 5 000 ₽</div>
+                <ul>
+                    <li><strong>Активных игроков:</strong> 4–6 человек</li>
+                    <li><strong>Длительность одной игры:</strong> 45 минут</li>
+                    <li>Наушники, музыка, каверзные вопросы</li>
+                    <li>Идеально для дружных компаний</li>
+                </ul>
+                <a href="#contacts" class="btn">Заказать</a>
+            </div>
+            <!-- 2. ЛОКСТОК -->
+            <div class="card">
+                <div class="game-name">ЛОК<span>СТОК</span></div>
+                <div class="game-price">от 5 000 ₽</div>
+                <ul>
+                    <li><strong>Активных игроков:</strong> до 10 человек</li>
+                    <li><strong>Длительность:</strong> 30 мин – 1.5 ч (зависит от азарта)</li>
+                    <li>Ставки, азарт, блеф</li>
+                    <li>Для тех, кто любит рисковать</li>
+                </ul>
+                <a href="#contacts" class="btn">Заказать</a>
+            </div>
+            <!-- 3. МЕЛОМАН -->
+            <div class="card">
+                <div class="game-name">МЕЛО<span>МАН</span></div>
+                <div class="game-price">от 10 000 ₽</div>
+                <ul>
+                    <li><strong>Активных игроков:</strong> до 10 человек</li>
+                    <li><strong>Длительность:</strong> от 1 часа (зависит от количества игроков)</li>
+                    <li>Караоке-дуэль с усложнениями</li>
+                    <li>Музыкальный батл для всех</li>
+                </ul>
+                <a href="#contacts" class="btn">Заказать</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== ФОРМА СВЯЗИ (АКТИВИРОВАНА) ====== -->
+<section id="contacts">
+    <div class="container">
+        <h2 class="section-title">Оставьте <span>заявку</span></h2>
+        <p class="section-sub">Я свяжусь с вами в течение дня</p>
+        <div class="form-box">
+            <!-- В action ВСТАВЛЕН ВАШ УНИКАЛЬНЫЙ АДРЕС ФОРМЫ -->
+            <form action="https://formspree.io/f/xrpzwaov" method="POST">
+                <input type="text" name="name" placeholder="Ваше имя" required>
+                <input type="tel" name="phone" placeholder="Номер телефона" required>
+                <input type="email" name="email" placeholder="E-mail (необязательно)">
+                <textarea name="message" placeholder="Напишите, какая игра интересует, дата и количество человек..."></textarea>
+                <button type="submit" class="btn">Отправить →</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #6a7685;">
+                Или напишите в Telegram: <a href="https://t.me/v_bknv" style="color:#2ecc71;">@v_bknv</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ====== ФУТЕР ====== -->
+<footer>
+    <div class="container">
+        <p>© 2026 Владимир Быканов. Все права защищены.</p>
+        <p style="margin-top: 8px;">
+            <a href="https://t.me/v_bknv">Telegram</a>
+            <a href="https://vk.ru/@azazelrussia">VK</a>
+            <a href="mailto:bykanov.vladimir@yandex.ru">Почта</a>
+        </p>
+    </div>
+</footer>
+
+<script>
+    // Плавный скролл
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+</body>
+</html>
